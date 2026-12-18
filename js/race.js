@@ -14,7 +14,7 @@
     $('#race-n').textContent = racers.length + ' 隻'; $('#race-minus').disabled = !racers.length; $('#race-plus').disabled = racers.length >= ANIMALS.length;
     $('#race-go').disabled = racers.length < 2; $('#race-go').textContent = racers.length < 2 ? '至少選 2 隻動物' : '開始'; save();
   }
-  function draw() { $$('.pick', grid).forEach(b => portrait($('canvas', b), b.dataset.id)); $$('.map', maps).forEach(b => { const [x, w, h] = fitCanvas($('canvas', b)); drawScene(x, b.dataset.id, b.dataset.id === 'town' ? 60 : 40, w, h, 1); }); }
+  function draw() { $$('.pick', grid).forEach(b => portrait($('canvas', b), b.dataset.id)); $$('.map', maps).forEach(b => { const [x, w, h] = fitCanvas($('canvas', b)); const im = Custom['map:' + b.dataset.id]; if (im) { const k = Math.max(w / im.width, h / im.height); x.drawImage(im, (w - im.width * k) / 2, (h - im.height * k) * .7, im.width * k, im.height * k); } else drawScene(x, b.dataset.id, b.dataset.id === 'town' ? 60 : 40, w, h, 1); }); }
   function nameSheet(r, isNew) {
     const f = openSheet(`<canvas></canvas><h3>${info(r.id).name}的名字</h3><input id="animal-name" maxlength="8" autocomplete="off" aria-label="名字" value="${esc(r.name)}"><div class="pair"><button type="button" class="alt" id="animal-drop">${isNew ? '取消' : '不參賽'}</button><button class="go">確定</button></div>`,
       f => { r.name = $('input', f).value.trim() || r.name; paint(); });
@@ -115,6 +115,6 @@
   function stop() { clock?.kill(); cancelAnimationFrame(raf); count.innerHTML = ''; Sound.music.stop(); Sound.stop(); Awake.off(); }
   const close = () => { stop(); run.hidden = true; };
   $('#race-go').onclick = start; $('#race-again').onclick = start; $('#race-back').onclick = close; $('#race-quit').onclick = close;
-  Pages.race = { enter() { paint(); draw(); ANIMALS.forEach(a => loadCustom('animal:' + a.id, `assets/animals/${a.id}.png`, true, draw)); MAPS.forEach(m => loadCustom('map:' + m.id, `assets/maps/${m.id}.jpg`, false, draw)); }, leave: close };
+  Pages.race = { enter() { paint(); draw(); Sound.music.probe(); ANIMALS.forEach(a => loadCustom('animal:' + a.id, `assets/animals/${a.id}.png`, true, draw)); MAPS.forEach(m => loadCustom('map:' + m.id, `assets/maps/${m.id}.jpg`, false, draw)); }, leave: close };
   addEventListener('resize', () => { if (current === 'race' && run.hidden) draw(); });
 }

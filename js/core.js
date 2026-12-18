@@ -53,7 +53,7 @@ function openSheet(html, onSubmit) {
 function fitCanvas(c, w = c.clientWidth, h = c.clientHeight) {
   const d = Math.min(devicePixelRatio || 1, 2.5);
   c.width = Math.round(w * d); c.height = Math.round(h * d);
-  const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0);
+  const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.imageSmoothingQuality = 'high';
   return [x, w, h, d];
 }
 
@@ -123,7 +123,7 @@ const Sound = {
   // 賽跑音樂：放了 assets/audio/race.mp3 就用你的，沒有就用內建的快節奏小曲
   music: {
     on: false, file: undefined,
-    async probe() { if (this.file !== undefined || location.protocol === 'file:') return; this.file = null; try { const r = await fetch('assets/audio/race.mp3'); if (r.ok && /audio|octet/.test(r.headers.get('content-type') || '')) this.file = await Sound.ctx.decodeAudioData(await r.arrayBuffer()); } catch {} },
+    async probe() { if (!Sound.ctx || this.file !== undefined || location.protocol === 'file:') return; this.file = null; try { const r = await fetch('assets/audio/race.mp3'); if (r.ok && /audio|octet/.test(r.headers.get('content-type') || '')) this.file = await Sound.ctx.decodeAudioData(await r.arrayBuffer()); } catch {} },
     start() {
       const S = Sound, c = S.ctx; if (!c) return; this.stop();
       const g = this.g = c.createGain(); g.gain.value = .55; g.connect(S.out); this.on = true;

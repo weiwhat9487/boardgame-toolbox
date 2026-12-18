@@ -7,8 +7,8 @@ const BOXES = [
   { id: 'avalon', name: '阿瓦隆', bg: '#22305c', l: 10, r: 6, draw(c) { c.translate(62, 52); c.lineJoin = 'round'; c.strokeStyle = '#0f1630'; c.lineWidth = 3; c.fillStyle = '#e8b93c'; c.beginPath(); c.arc(0, 0, 42, 0, 7); c.fill(); c.fillStyle = '#34406e'; c.beginPath(); c.arc(0, 0, 35, 0, 7); c.fill(); c.save(); c.rotate(.5); const P = (f, p) => { c.fillStyle = f; c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0], q[1])); c.closePath(); c.fill(); c.stroke(); }; P('#eef3f8', [[-6, -40], [0, -50], [6, -40], [6, 16], [-6, 16]]); P('#e8b93c', [[-19, 16], [19, 16], [19, 23], [-19, 23]]); P('#8d1b30', [[-4, 23], [4, 23], [4, 40], [-4, 40]]); c.restore(); } },
 ];
 $('#shelf').innerHTML = BOXES.map(b => `<a class="box" href="#${b.id}" style="--b:${b.bg};--c:${b.ink || '#fff'};--l:${b.l}px;--r:${b.r}px"><b>${b.name}</b><canvas></canvas></a>`).join('');
-const drawHome = () => $$('#shelf canvas').forEach((cv, i) => { const [c, w, h] = fitCanvas(cv), k = Math.min(w / 124, h / 106); c.clearRect(0, 0, w, h); c.translate(w - 124 * k, (h - 106 * k) / 2); c.scale(k, k); BOXES[i].draw(c); });
-Pages.home = { enter: drawHome };
-addEventListener('resize', () => current === 'home' && drawHome());
+const drawHome = () => current === 'home' && $$('#shelf canvas').forEach((cv, i) => { const [c, w, h] = fitCanvas(cv), k = Math.min(w / 124, h / 106); c.clearRect(0, 0, w, h); c.translate(w - 124 * k, (h - 106 * k) / 2); c.scale(k, k); BOXES[i].draw(c); });
+Pages.home = { enter() { drawHome(); for (const id of ['penguin', 'shiba']) loadCustom('animal:' + id, `assets/animals/${id}.png`, true, drawHome); } };
+addEventListener('resize', drawHome);
 addEventListener('hashchange', route); route();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

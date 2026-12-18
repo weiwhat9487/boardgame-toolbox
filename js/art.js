@@ -12,8 +12,9 @@ const MAPS = [
 ];
 
 // ---------- 載入自訂圖片（純綠色背景會自動去背） ----------
-const Custom = {};
+const Custom = {}, waiting = {};
 function loadCustom(key, path, keyed, done) {
+  (waiting[key] ??= new Set()).add(done); // 同一張圖可能有好幾個頁面在等
   if (key in Custom) return;
   Custom[key] = null;
   const im = new Image();
@@ -34,7 +35,7 @@ function loadCustom(key, path, keyed, done) {
       const t = document.createElement('canvas'); t.width = Math.max(1, x1 - x0 + 1); t.height = Math.max(1, y1 - y0 + 1);
       t.getContext('2d').drawImage(c, -x0, -y0); out = t;
     } catch {}
-    Custom[key] = out; done?.();
+    Custom[key] = out; waiting[key].forEach(f => f());
   };
   im.onerror = () => {};
   im.src = path;
