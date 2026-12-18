@@ -1,0 +1,14 @@
+// ---------- 主畫面 ----------
+// 要新增功能：在這裡加一個盒子，並在 index.html 加一個 id="page-名稱" 的頁面
+const BOXES = [
+  { id: 'seats', name: '座位抽選', bg: '#f7c52f', ink: '#1d1b2e', l: 4, r: 14, draw(c) { c.translate(60, 52); const N = 6; for (let i = 0; i < N; i++) { const a = i / N * 6.283 + .3, x = Math.sin(a) * 46, y = -Math.cos(a) * 34; c.fillStyle = i === 1 ? '#d93f2c' : '#fff'; c.strokeStyle = '#1d1b2e'; c.lineWidth = 3; c.beginPath(); c.roundRect(x - 10, y - 10, 20, 20, 4); c.fill(); c.stroke(); } c.rotate(1.45); c.fillStyle = '#1d1b2e'; c.beginPath(); c.moveTo(0, -28); c.lineTo(9, -12); c.lineTo(4, -12); c.lineTo(4, 16); c.lineTo(-4, 16); c.lineTo(-4, -12); c.lineTo(-9, -12); c.fill(); } },
+  { id: 'race', name: '動物賽跑', bg: '#2f9a5c', l: 16, r: 2, draw(c) { c.save(); c.translate(26, 76); c.scale(.5, .5); drawAnimal(c, 'penguin', 1); c.restore(); c.translate(84, 98); c.scale(.72, .72); drawAnimal(c, 'shiba', 1); } },
+  { id: 'dice', name: '擲骰子', bg: '#d93f2c', l: 0, r: 12, draw(c) { const D = (x, y, s, r, p) => { c.save(); c.translate(x, y); c.rotate(r); c.fillStyle = '#fff'; c.strokeStyle = '#1d1b2e'; c.lineWidth = 3; c.beginPath(); c.roundRect(-s, -s, s * 2, s * 2, s * .32); c.fill(); c.stroke(); c.fillStyle = p.length === 1 ? '#d93f2c' : '#1d1b2e'; p.forEach(q => { c.beginPath(); c.arc(q[0] * s, q[1] * s, s * (p.length === 1 ? .32 : .18), 0, 7); c.fill(); }); c.restore(); }; const o = .48; D(36, 64, 24, -.3, [[0, 0]]); D(88, 46, 27, .25, [[-o, -o], [o, -o], [0, 0], [-o, o], [o, o]]); } },
+  { id: 'avalon', name: '阿瓦隆', bg: '#22305c', l: 10, r: 6, draw(c) { c.translate(62, 52); c.lineJoin = 'round'; c.strokeStyle = '#0f1630'; c.lineWidth = 3; c.fillStyle = '#e8b93c'; c.beginPath(); c.arc(0, 0, 42, 0, 7); c.fill(); c.fillStyle = '#34406e'; c.beginPath(); c.arc(0, 0, 35, 0, 7); c.fill(); c.save(); c.rotate(.5); const P = (f, p) => { c.fillStyle = f; c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0], q[1])); c.closePath(); c.fill(); c.stroke(); }; P('#eef3f8', [[-6, -40], [0, -50], [6, -40], [6, 16], [-6, 16]]); P('#e8b93c', [[-19, 16], [19, 16], [19, 23], [-19, 23]]); P('#8d1b30', [[-4, 23], [4, 23], [4, 40], [-4, 40]]); c.restore(); } },
+];
+$('#shelf').innerHTML = BOXES.map(b => `<a class="box" href="#${b.id}" style="--b:${b.bg};--c:${b.ink || '#fff'};--l:${b.l}px;--r:${b.r}px"><b>${b.name}</b><canvas></canvas></a>`).join('');
+const drawHome = () => $$('#shelf canvas').forEach((cv, i) => { const [c, w, h] = fitCanvas(cv), k = Math.min(w / 124, h / 106); c.clearRect(0, 0, w, h); c.translate(w - 124 * k, (h - 106 * k) / 2); c.scale(k, k); BOXES[i].draw(c); });
+Pages.home = { enter: drawHome };
+addEventListener('resize', () => current === 'home' && drawHome());
+addEventListener('hashchange', route); route();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
