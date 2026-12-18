@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>桌遊工具箱</title>
-<meta name="claude:search" content="手機直式的桌遊小工具集合：座位抽選轉盤、動物賽跑、3D 擲骰子，以及阿瓦隆夜晚語音旁白助手。主畫面是一疊彩色桌遊盒，點盒子進入功能。Board game toolbox with seat spinner, animal race, dice roller and Avalon narrator.">
+<meta name="claude:search" content="手機直式的桌遊小工具集合：座位抽選轉盤、動物賽跑、3D 擲骰子、沙漏倒數計時，以及阿瓦隆夜晚語音旁白助手。主畫面是一疊彩色桌遊盒，點盒子進入功能。Board game toolbox with seat spinner, animal race, dice roller, countdown timer and Avalon narrator.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#bfe1ec">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -71,6 +71,24 @@
     <footer class="dock"><button class="go" id="dice-go">開始</button></footer>
   </main>
 
+  <!-- 5. 倒數計時 -->
+  <main class="page" id="page-timer" hidden>
+    <header class="bar"><a href="#home" class="back">返回</a><h2>倒數計時</h2><button class="mute" aria-label="切換聲音"></button></header>
+    <div class="glass"><canvas id="timer-canvas"></canvas></div>
+    <div id="timer-num" role="timer">3:00</div>
+    <div class="controls">
+      <div id="timer-set">
+        <div class="field"><h3>分鐘</h3><div class="seg six" id="timer-m"></div></div>
+        <div class="field"><h3>秒</h3><div class="seg six" id="timer-s"></div></div>
+      </div>
+      <div class="switches">
+        <button class="switch" id="timer-a60" role="switch">剩 1 分鐘提醒</button>
+        <button class="switch" id="timer-a30" role="switch">剩 30 秒提醒</button>
+      </div>
+    </div>
+    <footer class="dock"><button class="alt" id="timer-reset" hidden>重新設定</button><button class="go" id="timer-go">開始</button></footer>
+  </main>
+
   <!-- 4. 阿瓦隆 -->
   <main class="page" id="page-avalon" hidden>
     <header class="bar"><a href="#home" class="back">返回</a><h2>阿瓦隆</h2><button class="mute" aria-label="切換聲音"></button></header>
@@ -108,6 +126,7 @@
 <script src="js/seats.js"></script>
 <script src="js/race.js"></script>
 <script src="js/dice.js"></script>
+<script src="js/timer.js"></script>
 <script src="js/avalon.js"></script>
 <script src="js/home.js"></script>
 </body>
