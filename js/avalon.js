@@ -1,6 +1,7 @@
 { // ---------- 阿瓦隆旁白助手 ----------
   const EVIL = { 5: 2, 6: 2, 7: 3, 8: 3, 9: 3, 10: 4 };
   const cfg = store.get('avalon', { roles: ['merlin', 'percival', 'morgana', 'assassin'], n: 7, sec: 5, lance: 'know' }), has = id => cfg.roles.includes(id);
+  if (![3, 5, 7].includes(cfg.sec)) cfg.sec = 5; // 以前存過的 10 秒改回預設
 
   // ----- 設定畫面 -----
   const grid = $('#role-grid');
@@ -76,7 +77,7 @@
     enter() {
       roles(); ROLES.forEach(r => loadCustom('role:' + r.id, `assets/avalon/${r.id}.png`, false, roles));
       segment($('#av-n'), [5, 6, 7, 8, 9, 10].map(v => [v, v]), cfg.n, v => { cfg.n = v; paint(); });
-      segment($('#av-s'), [[5, '5 秒'], [7, '7 秒'], [10, '10 秒']], cfg.sec, v => { cfg.sec = v; paint(); });
+      segment($('#av-s'), [[3, '3 秒'], [5, '5 秒'], [7, '7 秒']], cfg.sec, v => { cfg.sec = v; paint(); });
       segment($('#av-l'), [['know', '睜眼互相確認'], ['thumb', '壞的只豎拇指']], cfg.lance, v => { cfg.lance = v; paint(); });
     }, leave: close,
   };
