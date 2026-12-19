@@ -93,6 +93,15 @@ const Sound = {
   },
   setMute(m) { this.muted = m; store.set('mute', m); if (this.out) this.out.gain.value = m ? 0 : 1; paintMute(); },
   pause(p) { this.hold = p; if (this.ctx) p ? this.ctx.suspend() : this.ctx.resume(); },
+  // 額外人聲：選到時才下載，全部解碼完才算好
+  packs: {},
+  loadPack(id) {
+    return this.packs[id] ??= (async () => {
+      if (!window.VOICE_PACKS?.[id]) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = `js/voice-${id}.js`; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('voice')); }; document.head.append(s); });
+      if (!this.ctx) { delete this.packs[id]; return; } // 還沒點過螢幕，先下載就好
+      await Promise.all(Object.entries(window.VOICE_PACKS[id]).map(([k, b]) => new Promise((ok, no) => this.ctx.decodeAudioData(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer, d => { this.buf[id + ':' + k] = d; ok(); }, no))));
+    })().catch(e => { delete this.packs[id]; throw e; });
+  },
   // 播放內建語音，回傳長度（秒）
   voice(k, vol = 1.15) {
     const b = this.buf[k]; if (!b) return 0;

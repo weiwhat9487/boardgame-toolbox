@@ -114,7 +114,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .role .pic svg,.role .pic img{width:100%;height:100%;display:block;object-fit:cover}
 .role[aria-pressed=true]{border-color:currentColor}.role[aria-pressed=true] .pic{opacity:1}
 #av-sum{font-size:16px}#av-sum b:first-child{color:var(--teal)}#av-sum b:last-child{color:var(--blood)}
-#av-warn{color:var(--blood);font-size:15px;line-height:1.4;margin-top:6px}#av-warn:empty{display:none}
+#av-warn{color:var(--blood);font-size:15px;line-height:1.4;margin-top:6px}#av-warn:empty,#av-vmsg:empty{display:none}#av-vmsg{font-size:15px;color:var(--blood)}
 #av-l button{font-size:15px;line-height:1.25;padding:6px}
 #av-run{--main:#141b38;--on:#fff;z-index:5}
 .night{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px;text-align:center}
